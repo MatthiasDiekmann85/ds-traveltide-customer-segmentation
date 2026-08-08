@@ -1,0 +1,62 @@
+{
+  "features": [
+    "age",
+    "customer_age_months",
+    "gender",
+    "married",
+    "has_children",
+    "home_country_is_usa",
+    "total_sessions",
+    "booking_share",
+    "browsing_share",
+    "avg_session_duration",
+    "median_session_duration",
+    "avg_page_clicks",
+    "median_page_clicks",
+    "flight_discount_rate",
+    "hotel_discount_rate",
+    "cancellation_rate",
+    "flight_booking_rate",
+    "hotel_booking_rate",
+    "num_trips",
+    "num_flights",
+    "num_hotels",
+    "avg_flight_price",
+    "avg_hotel_nights",
+    "avg_rooms",
+    "avg_checked_bags",
+    "total_flight_spend"
+  ],
+  "missing_values": "fillna(0)",
+  "categorical_encoding": {
+    "gender": {
+      "F": 0,
+      "M": 1,
+      "O": 2
+    },
+    "married": "boolean to integer",
+    "has_children": "boolean to integer",
+    "home_country_is_usa": "home_country == 'usa'"
+  },
+  "scaler": "StandardScaler",
+  "pca": {
+    "selection_threshold": 0.95,
+    "selected_components": 15,
+    "random_state": 42
+  },
+  "kmeans_candidates": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "kmeans": {
+    "selected_clusters_for_business_analysis": 5,
+    "random_state": 42,
+    "n_init": 10
+  }
+}

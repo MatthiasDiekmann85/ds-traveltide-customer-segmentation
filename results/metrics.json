@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "source_notebook_sha256": "9586f1a6e2ddf87afdd5df5df80b3f1fb1ac28a48f66eb90a3ddf6197a38c732",
+    "source_code_sources_sha256": "9a8851884291e488f5872fc3aad3c09c288bc167d4d37f7310b8c63622815816",
+    "source_metadata_sha256": "1551452e009ea0994a8004a903a7b6110e48ecd11830452377ccb6d700734cc0",
+    "retained_cells_sha256": "0d17135f1aff26f85fc335277bbee199010f64825a2251958d0c5518fab710e6",
+    "public_notebook_sha256": "56d8f936da98323b5ff1044d6d3ed795bb1bba22cc2c5b403ce7d0b70bb058ff",
+    "public_code_sources_sha256": "d120b65c40c70c0cbbb52ab8b43d18e7241f309e29746dd1cd490941b1498d3f",
+    "phase7_session_base_sha256": "80f45e1520712b151df048cf73f260d0c4761a82420a15eeff89385ae040dd18",
+    "phase7_clean_sessions_sha256": "b4e8c5cf3e98ff96030863333c7e77981a8d557cd74f5c2d1f8ad274ed2bdf65",
+    "phase7_not_canceled_trips_sha256": "f4ca39229a6b95f8c9a23b83daa731a2d10f01af411721cf7f45db6cf52b691e",
+    "phase7_nights_problem_sha256": "c0a4d75a12bb95904c3ac47041157af3af8b82794c323bcce1702210dfb46fa1",
+    "phase7_user_segments_sha256": "c73fd526ead8f6ca3121b3ba1f9930dfbd0ccccfe9405baee6c069822983c8a8",
+    "phase7_user_perks_sha256": "0fe3d7947c373199f52b24f388e7843c6d8de31eb56419793814c25964391a3c",
+    "phase7_user_base_sha256": "08e506f95366e7db138ed67737698d6c0f9cf250d6830e6cfb1cf18993b2afc2",
+    "results_basis": "stored_final_notebook_outputs_and_verified_phase7_aggregate_derivations",
+    "model_reproduced": false,
+    "reproduction_note": "Das bewertete Notebook wurde nicht neu ausgefuehrt. Kennzahlen und Grafiken stammen aus dem gespeicherten finalen Lauf; die passenden Phase-7-Exporte wurden read-only auf Cluster-, Nutzer- und Perk-Konsistenz geprueft."
+  },
+  "approved_artifacts": {
+    "presentation/TravelTide_Rewards_Presentation.pdf": "7219143afc0c4dc12ccf7ab317ddbfe1ca7fd63af8bf3c0ce7cb2fea7060b49d",
+    "docs/Projektzusammenfassung_TravelTide.pdf": "18dbcebd38002ebd4c5386e08d283d73cfb3a571f568180f899bcb3f9295b3d6",
+    "docs/README_TravelTide_Bonusprogramm.pdf": "191acb12496c4a2ac38b942cdb57403f24e29091505e17062d6df899baf4ad69"
+  },
+  "dataset": {
+    "users": 5998,
+    "sessions": 49211,
+    "trips": 16099,
+    "flight_entries": 14270,
+    "hotel_entries": 14726,
+    "booking_session_share": 0.3394,
+    "browsing_session_share": 0.6606
+  },
+  "data_quality": {
+    "nonpositive_hotel_nights": {
+      "total": 1335,
+      "by_value": {
+        "-2": {
+          "total": 1,
+          "same_day": 0,
+          "different_day": 1
+        },
+        "-1": {
+          "total": 106,
+          "same_day": 80,
+          "different_day": 26
+        },
+        "0": {
+          "total": 1228,
+          "same_day": 332,
+          "different_day": 896
+        }
+      }
+    },
+    "duplicate_session_ids": 0,
+    "duplicate_hotel_trip_ids": 413
+  },
+  "pca": {
+    "target_explained_variance": 0.95,
+    "selected_components": 15,
+    "transformed_shape": [
+      5998,
+      15
+    ]
+  },
+  "model_selection": {
+    "best_k_by_silhouette": 3,
+    "best_silhouette_score": 0.194,
+    "selected_k_for_business_analysis": 5,
+    "selected_silhouette_score": 0.142,
+    "selected_inertia": 89983
+  },
+  "selected_model": {
+    "algorithm": "KMeans",
+    "random_state": 42,
+    "n_init": 10,
+    "cluster_sizes": [
+      {
+        "cluster": 0,
+        "count": 1183,
+        "share": 0.1972324108036012
+      },
+      {
+        "cluster": 1,
+        "count": 451,
+        "share": 0.07519173057685895
+      },
+      {
+        "cluster": 2,
+        "count": 1718,
+        "share": 0.28642880960320105
+      },
+      {
+        "cluster": 3,
+        "count": 2560,
+        "share": 0.42680893631210404
+      },
+      {
+        "cluster": 4,
+        "count": 86,
+        "share": 0.014338112704234745
+      }
+    ],
+    "perk_labels_validated": true
+  },
+  "publication_sanitization": {
+    "cell_count_preserved": 248,
+    "executed_code_cells_preserved": 110,
+    "changed_cell_indexes": [
+      17
+    ],
+    "cleared_output_cells": [],
+    "preserved_output_cells": 93,
+    "preserved_output_objects": 176,
+    "preserved_png_outputs": 32,
+    "preserved_javascript_outputs": 16,
+    "preserved_stderr_outputs": 1,
+    "code_change_reason": "Nur die eingebetteten Datenbank-Zugangsdaten und internen Verbindungswerte in Zelle 17 wurden durch Umgebungsvariablen und SQLAlchemy URL.create ersetzt."
+  }
+}

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments, credentials, and editors
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and row-level data
+data/*
+!data/README.md
+session_base.csv
+df_session_clean.csv
+not_canceled_trips.csv
+user_base.csv
+df_nights_problem.csv
+user_segments.csv
+user_perks_final.csv
+nights_clusters_for_canva.csv
+*_Phase_7.csv
+
+# Generated model artifacts
+artifacts/
+*.joblib
+*.pkl
+
+# Private course and process material
+private/
+course_materials/
+Bewertung*.txt
+*Arbeitsstand*.ipynb
+*_Original.zip
+*.zip
+*.pdf
+!docs/Projektzusammenfassung_TravelTide.pdf
+!docs/README_TravelTide_Bonusprogramm.pdf
+!presentation/TravelTide_Rewards_Presentation.pdf
+
+# Temporary helper files
+.tmp*
+
+# Operating system
+.DS_Store
+Thumbs.db

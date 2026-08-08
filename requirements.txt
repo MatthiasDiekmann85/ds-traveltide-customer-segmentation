@@ -1,0 +1,16 @@
+# Sechs Versionen stammen aus dem gespeicherten Colab-Lauf.
+# Für die übrigen Imports fehlt ein vollständiger Environment-Lock.
+branca>=0.7,<1
+cartopy==0.25.0
+folium>=0.16,<1
+geopandas==1.1.1
+jupyterlab>=4.1,<5
+matplotlib==3.10.0
+numpy==2.0.2
+pandas==2.2.2
+psycopg2-binary>=2.9,<3
+python-dotenv>=1.0,<2
+scikit-learn>=1.4,<2
+seaborn>=0.13,<1
+shapely==2.1.2
+SQLAlchemy>=2.0,<3

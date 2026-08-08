@@ -1,0 +1,112 @@
+{
+  "status": "consistent_with_phase7_exports",
+  "notebook_saved_output": {
+    "total_users": 5998,
+    "cluster_counts": {
+      "0": 1183,
+      "1": 451,
+      "2": 1718,
+      "3": 2560,
+      "4": 86
+    }
+  },
+  "phase7_upstream_exports": {
+    "session_base_Phase_7.csv": {
+      "rows": 49211,
+      "columns": 41,
+      "sha256": "80f45e1520712b151df048cf73f260d0c4761a82420a15eeff89385ae040dd18"
+    },
+    "df_session_clean_Phase_7.csv": {
+      "rows": 49211,
+      "columns": 42,
+      "sha256": "b4e8c5cf3e98ff96030863333c7e77981a8d557cd74f5c2d1f8ad274ed2bdf65"
+    },
+    "not_canceled_trips_Phase_7.csv": {
+      "rows": 15489,
+      "columns": 42,
+      "sha256": "f4ca39229a6b95f8c9a23b83daa731a2d10f01af411721cf7f45db6cf52b691e"
+    },
+    "df_nights_problem_Phase_7.csv": {
+      "rows": 1335,
+      "columns": 7,
+      "sha256": "c0a4d75a12bb95904c3ac47041157af3af8b82794c323bcce1702210dfb46fa1"
+    }
+  },
+  "phase7_user_segments": {
+    "source_scope": "Data_Science_Mastery_Projekt/Woche_03_Kundensegmentierung",
+    "rows": 5998,
+    "unique_users": 5998,
+    "columns": [
+      "user_id",
+      "cluster"
+    ],
+    "sha256": "c73fd526ead8f6ca3121b3ba1f9930dfbd0ccccfe9405baee6c069822983c8a8",
+    "cluster_counts": {
+      "0": 1183,
+      "1": 451,
+      "2": 1718,
+      "3": 2560,
+      "4": 86
+    }
+  },
+  "phase7_user_base": {
+    "source_scope": "Data_Science_Mastery_Projekt/Woche_02_Feature_Engineering_und_Metriken",
+    "rows": 5998,
+    "unique_users": 5998,
+    "columns": 34,
+    "sha256": "08e506f95366e7db138ed67737698d6c0f9cf250d6830e6cfb1cf18993b2afc2"
+  },
+  "phase7_user_perks": {
+    "source_scope": "Data_Science_Mastery_Projekt/Woche_03_Kundensegmentierung",
+    "rows": 5998,
+    "unique_users": 5998,
+    "columns": [
+      "user_id",
+      "cluster",
+      "recommended_perk"
+    ],
+    "sha256": "0fe3d7947c373199f52b24f388e7843c6d8de31eb56419793814c25964391a3c",
+    "cluster_counts": {
+      "0": 1183,
+      "1": 451,
+      "2": 1718,
+      "3": 2560,
+      "4": 86
+    },
+    "perk_counts": {
+      "1 night free hotel with flight": 1718,
+      "exclusive discounts": 451,
+      "free checked bag": 1183,
+      "free hotel meal": 86,
+      "no cancellation fees": 2560
+    },
+    "perk_by_cluster": {
+      "0": "free checked bag",
+      "1": "exclusive discounts",
+      "2": "1 night free hotel with flight",
+      "3": "no cancellation fees",
+      "4": "free hotel meal"
+    }
+  },
+  "checks": {
+    "exports_have_same_user_ids": true,
+    "user_base_has_same_user_ids": true,
+    "exports_have_same_cluster_assignment": true,
+    "notebook_matches_phase7_exports": true,
+    "perk_mapping_matches_all_rows": true,
+    "cluster_profiles_match_notebook_output": true,
+    "complete_phase7_export_chain_documented": true
+  },
+  "superseded_project_folder_exports": {
+    "status": "different_run_not_used_for_public_results",
+    "note": "Gleichnamige Dateien unter Projekt/TravelTide/01_Datenbasis und 02_Ergebnisse sind aeltere Projektkopien; fuer den final gespeicherten Lauf ist die vollstaendige Phase-7-Exportkette massgeblich.",
+    "user_segments_sha256": "8309ecd0bb8b9675656c7a763985cc09cde87eb5450afafda9ec8f7767a58d72",
+    "user_perks_sha256": "edaccd9cb2895e630c96f1812b051aca2ef9ac2ab9a5d45b561df895c73fbb9b"
+  },
+  "publication_decision": {
+    "quantitative_basis": "aggregated saved outputs of the final notebook verified against phase7 exports",
+    "row_level_exports_published": false,
+    "perk_labels_validated": true,
+    "reason_raw_exports_omitted": "Keine eindeutig belegte oeffentliche Weitergabelizenz fuer zeilenweise Kursdaten."
+  }
+}
