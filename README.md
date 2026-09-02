@@ -136,5 +136,4 @@ python -m unittest discover -s tests -v
 - KMeans bevorzugt näherungsweise kompakte Cluster; Stabilität über Seeds, Resampling und alternative Verfahren ist nicht belegt.
 - `k = 5` ist fachlich motiviert, nach Silhouette aber schwächer als `k = 3`.
 - Cluster 4 umfasst nur 1,4 % der Kohorte und ist stark durch sehr hohe Flugpreise und Ausgaben geprägt.
-- Die finalen Phase‑7‑Exporte sind konsistent; gleichnamige Dateien im Ergebnisordner des Projektarchivs stammen nachweislich aus einem anderen Lauf und wurden nicht verwendet.
 - Vor einem Rollout sind Kostenmodell, Segmentstabilität, faire Behandlung demografischer Merkmale und kontrollierte A/B-Tests erforderlich.
