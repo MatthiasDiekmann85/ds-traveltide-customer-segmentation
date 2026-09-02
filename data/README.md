@@ -2,7 +2,7 @@
 
 ## Herkunft und Verfügbarkeit
 
-Die Analyse verwendet die TravelTide-Lernfallstudie eines Masterschool-Mastery-Projekts. Die Quelldaten lagen im Kurskontext in einer PostgreSQL-Datenbank mit den Tabellen `users`, `sessions`, `flights` und `hotels` vor. Für diesen konkreten Datensatz konnte keine öffentliche Downloadquelle oder Weitergabelizenz belegt werden.
+Die Analyse verwendet die TravelTide-Lernfallstudie eines Masterschool-Mastery-Projekts. Die [öffentliche Programmbeschreibung](https://fs.masterschool.com/hubfs/Data%20SYLLABUS%20Feb2023.pdf) beschreibt Mastery-Projekte als praktische Portfolioarbeiten. Die Quelldaten lagen im Kurskontext in einer PostgreSQL-Datenbank mit den Tabellen `users`, `sessions`, `flights` und `hotels` vor. Für diesen konkreten Datensatz konnte keine öffentliche Downloadquelle oder Weitergabelizenz belegt werden.
 
 Rohdaten, Datenbankzugänge und zeilenweise Nutzer-, Segment- oder Perk-Dateien sind deshalb nicht Teil dieses Repositorys. Berechtigte Kursteilnehmende müssen ihren eigenen Zugang über den jeweiligen Anbieter beziehen; dieses Repository stellt keinen Ersatzdownload bereit.
 

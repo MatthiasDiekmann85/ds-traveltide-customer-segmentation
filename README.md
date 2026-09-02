@@ -13,8 +13,6 @@ Die bewerteten Projektbestandteile bleiben als zusammengehöriges Paket erhalten
 - [Projektzusammenfassung](docs/Projektzusammenfassung_TravelTide.pdf)
 - [PDF-README zum Bonusprogramm](docs/README_TravelTide_Bonusprogramm.pdf)
 
-Die drei PDFs wurden byteidentisch aus dem finalen Projektordner übernommen. Im Notebook wurde ausschließlich die eingebettete Datenbankkonfiguration sicher ersetzt; Details stehen unter [Veröffentlichungshinweis](#veröffentlichungshinweis).
-
 ## Zentrale Ergebnisse
 
 | Kennzahl | Gespeichertes Ergebnis |
@@ -124,19 +122,13 @@ Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindu
 - `TT_DB_PASSWORD`
 - optional `TT_DB_SSLMODE` mit dem Standard `require`
 
-Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen. Für die Portfolio-Aufbereitung wurde das Notebook nicht neu ausgeführt.
+Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen.
 
 Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-## Veröffentlichungshinweis
-
-Das öffentliche Notebook bewahrt alle 248 Zellen, die Ausführungszähler der 110 Codezellen und sämtliche fachlichen Ausgaben des bewerteten Finalstands. Dazu gehören Beispielkund:innen der Aufgabenstellung, Tabellen- und Datenbeispiele, Personas, Briefing-Bilder, Scatterplots, Heatmap, Karte, Warn- und Laufzeitausgaben sowie Colab-Downloads.
-
-Geändert wurde nur Zelle 17: Das eingebettete Datenbank-Credential und interne Verbindungswerte wurden durch Umgebungsvariablen und `SQLAlchemy.URL.create` ersetzt. Der Ausführungszähler und die unkritische gespeicherte Verbindungsausgabe blieben erhalten. Keine Ausgabe wurde geleert; alle anderen Zellen sind in Quelle, Metadaten und Outputs identisch zum bewerteten Notebook. Die Prüfhashes stehen in [results/metrics.json](results/metrics.json).
 
 ## Grenzen und nächste Schritte
 
