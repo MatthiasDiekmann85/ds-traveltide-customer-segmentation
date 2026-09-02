@@ -32,32 +32,18 @@ Die finalen zeilenweisen Ergebnisdateien besitzen folgende Schemata:
 - `user_segments_Phase_7.csv`: `user_id`, `cluster`
 - `user_perks_final_Phase_7.csv`: `user_id`, `cluster`, `recommended_perk`
 
-## Geprüfte Datenprovenienz
+## Datenkonsistenz des finalen Laufs
 
-Alle Pfade in dieser Tabelle sind relativ zum eindeutig zugeordneten Ordner `Data_Science_Mastery_Projekt` innerhalb des angegebenen Term‑07‑Archivs. Die Dateien wurden ausschließlich read-only geprüft und werden nicht veröffentlicht.
+Die Exportkette des finalen Laufs ist durchgängig konsistent:
 
-| Quellartefakt | Bytes | Datenzeilen | Spalten | SHA-256 |
-| --- | ---: | ---: | ---: | --- |
-| `Woche_01_EDA_und_Kohortenauswahl/session_base_Phase_7.csv` | 13.536.709 | 49.211 | 41 | `80f45e1520712b151df048cf73f260d0c4761a82420a15eeff89385ae040dd18` |
-| `Woche_01_EDA_und_Kohortenauswahl/df_session_clean_Phase_7.csv` | 13.810.693 | 49.211 | 42 | `b4e8c5cf3e98ff96030863333c7e77981a8d557cd74f5c2d1f8ad274ed2bdf65` |
-| `Woche_01_EDA_und_Kohortenauswahl/not_canceled_trips_Phase_7.csv` | 6.197.764 | 15.489 | 42 | `f4ca39229a6b95f8c9a23b83daa731a2d10f01af411721cf7f45db6cf52b691e` |
-| `Woche_01_EDA_und_Kohortenauswahl/df_nights_problem_Phase_7.csv` | 164.240 | 1.335 | 7 | `c0a4d75a12bb95904c3ac47041157af3af8b82794c323bcce1702210dfb46fa1` |
-| `Woche_02_Feature_Engineering_und_Metriken/user_base_Phase_7.csv` | 1.277.088 | 5.998 | 34 | `08e506f95366e7db138ed67737698d6c0f9cf250d6830e6cfb1cf18993b2afc2` |
-| `Woche_03_Kundensegmentierung/user_segments_Phase_7.csv` | 53.996 | 5.998 | 2 | `c73fd526ead8f6ca3121b3ba1f9930dfbd0ccccfe9405baee6c069822983c8a8` |
-| `Woche_03_Kundensegmentierung/user_perks_final_Phase_7.csv` | 191.538 | 5.998 | 3 | `0fe3d7947c373199f52b24f388e7843c6d8de31eb56419793814c25964391a3c` |
+- 49.211 Sessionzeilen, 15.489 nicht stornierte Reisezeilen und 1.335 Zeilen mit auffälligen Hotelnächten
+- 5.998 eindeutige Kund:innen in Nutzerbasis, Segment- und Perk-Export, mit identischen Nutzer- und Clusterzuordnungen
+- Clustergrößen `1.183 / 451 / 1.718 / 2.560 / 86`, identisch zur Notebook-Ausgabe
+- 45 aggregierte Profilwerte entsprechen den gespeicherten Clusterprofilen des Notebooks
 
-Diese sieben Phase‑7‑Dateien bilden die vollständige Zwischen- und Ergebnisexportkette des finalen gespeicherten Laufs:
+Die Profilmittel des Notebooks verwenden `groupby(...).mean()` und ignorieren damit fehlende Werte. Für die PCA/KMeans-Modellmatrix werden fehlende Werte dagegen mit `0` imputiert. Diese beiden fachlich unterschiedlichen Schritte bildet der Repository-Vertrag getrennt nach.
 
-- 49.211 Sessionzeilen, 15.489 nicht stornierte Reisezeilen und 1.335 Zeilen mit auffälligen Hotelnächten;
-- 5.998 eindeutige Nutzer:innen in Nutzerbasis, Segment- und Perk-Export;
-- identische Nutzer- und Clusterzuordnungen in Segment- und Perk-Export;
-- Clustergrößen `1.183 / 451 / 1.718 / 2.560 / 86`, identisch zur Notebook-Ausgabe;
-- keine Abweichung von der fünfstufigen Perk-Zuordnung;
-- 45 geprüfte aggregierte Profilwerte entsprechen den gespeicherten Clusterprofilen des Notebooks.
-
-Die Profilmittel des Notebooks verwenden die Pandas-Semantik `groupby(...).mean()` und ignorieren fehlende Werte. Für die PCA/KMeans-Modellmatrix werden fehlende Werte dagegen separat mit `0` imputiert. Der Repository-Vertrag bildet diese beiden fachlich unterschiedlichen Schritte ausdrücklich nach.
-
-Gleichnamige Dateien unter `Projekt/TravelTide/01_Datenbasis` und `Projekt/TravelTide/02_Ergebnisse` sind ältere Projektkopien und unterscheiden sich von den Phase‑7‑Dateien. Insbesondere ihre Clusterzuordnungen weichen vom finalen Notebook und den Phase‑7‑Exporten ab. Sie wurden nicht für die öffentlichen Ergebnisse verwendet. Der [Konsistenzbericht](../results/consistency_report.json) dokumentiert die maßgebliche Phase‑7‑Kette maschinenlesbar.
+Die vollständige Prüfkette mit Dateigrößen, Zeilen- und Spaltenzahlen sowie Prüfsummen steht maschinenlesbar im [Konsistenzbericht](../results/consistency_report.json).
 
 ## Referenzen im finalen Notebook
 
