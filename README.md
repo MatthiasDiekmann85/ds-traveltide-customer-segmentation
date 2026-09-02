@@ -1,5 +1,7 @@
 # TravelTide Customer Segmentation
 
+![Tests](https://github.com/MatthiasDiekmann85/traveltide-customer-segmentation/actions/workflows/tests.yml/badge.svg)
+
 Dieses Portfolio-Projekt untersucht, wie sich aktive Kund:innen einer fiktiven E‑Booking-Plattform anhand ihres Nutzungs- und Buchungsverhaltens segmentieren lassen. Ziel ist eine datenbasierte Grundlage für ein Bonusprogramm: Die Analyse führt relationale Reise- und Sitzungsdaten zusammen, erstellt Merkmale auf Kundenebene, reduziert den Merkmalsraum mit PCA und bildet anschließend Segmente mit KMeans.
 
 ## Finale Abgabeartefakte
@@ -76,6 +78,10 @@ Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenwe
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
 ├── README.md
 ├── requirements.txt
 ├── notebooks/
