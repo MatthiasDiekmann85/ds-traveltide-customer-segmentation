@@ -132,7 +132,7 @@ python -m unittest discover -s tests -v
 
 ## Grenzen und nächste Schritte
 
-- Der gespeicherte Lauf wurde mangels vollständigem Environment-Lock und öffentlichem Datenzugang nicht reproduziert.
+- Die Kursdatenbank ist nicht öffentlich zugänglich. Die Ergebnisse sind deshalb als gespeicherte Notebook-Ausgaben und aggregierte Dateien in [results/](results/) dokumentiert und lassen sich von außen nicht neu berechnen.
 - KMeans bevorzugt näherungsweise kompakte Cluster; Stabilität über Seeds, Resampling und alternative Verfahren ist nicht belegt.
 - `k = 5` ist fachlich motiviert, nach Silhouette aber schwächer als `k = 3`.
 - Cluster 4 umfasst nur 1,4 % der Kohorte und ist stark durch sehr hohe Flugpreise und Ausgaben geprägt.
