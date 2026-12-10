@@ -4,9 +4,9 @@
 
 Dieses Portfolio-Projekt untersucht, wie sich aktive Kund:innen einer fiktiven E‑Booking-Plattform anhand ihres Nutzungs- und Buchungsverhaltens segmentieren lassen. Ziel ist eine datenbasierte Grundlage für ein Bonusprogramm: Die Analyse führt relationale Reise- und Sitzungsdaten zusammen, erstellt Merkmale auf Kundenebene, reduziert den Merkmalsraum mit PCA und bildet anschließend Segmente mit KMeans.
 
-## Finale Abgabeartefakte
+## Projektergebnisse
 
-Die bewerteten Projektbestandteile bleiben als zusammengehöriges Paket erhalten:
+Notebook, Präsentation und Zusammenfassung gehören zusammen:
 
 - [Finales Notebook](notebooks/traveltide_customer_segmentation.ipynb)
 - [Präsentation](presentation/TravelTide_Rewards_Presentation.pdf)
@@ -49,7 +49,7 @@ Die passenden Phase‑7‑Exporte bestätigen für alle 5.998 Kund:innen dieselb
 | 3 | Keine Stornierungsgebühren |
 | 4 | Kostenlose Hotelmahlzeit |
 
-Die vollständigen Nutzer- und Perk-Exporte werden wegen der nicht belegten öffentlichen Weitergabelizenz nicht veröffentlicht. Der [Konsistenzbericht](results/consistency_report.json) hält Quell-Hashes, Zeilenzahlen, Clustergrößen und alle ausgeführten Zuordnungsprüfungen maschinenlesbar fest.
+Die vollständigen Nutzer- und Perk-Exporte werden nicht veröffentlicht, weil für den Kursdatensatz keine Weitergabeerlaubnis besteht. Der [Konsistenzbericht](results/consistency_report.json) hält Quell-Hashes, Zeilenzahlen, Clustergrößen und alle ausgeführten Zuordnungsprüfungen maschinenlesbar fest.
 
 ## Methodik
 
