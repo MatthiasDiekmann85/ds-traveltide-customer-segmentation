@@ -81,7 +81,9 @@ Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenwe
 │       └── tests.yml
 ├── LICENSE
 ├── README.md
-├── requirements.txt
+├── .python-version
+├── pyproject.toml
+├── uv.lock
 ├── notebooks/
 │   └── traveltide_customer_segmentation.ipynb
 ├── data/
@@ -104,15 +106,25 @@ Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenwe
 
 ## Installation und Ausführung
 
-Empfohlen ist Python 3.11 oder 3.12. Der gespeicherte Lauf dokumentiert exakte Versionen für pandas, NumPy, Matplotlib, GeoPandas, Shapely und Cartopy; diese stehen fest in [requirements.txt](requirements.txt). Für weitere verwendete Pakete sind kompatible Versionsbereiche angegeben, weil kein vollständiger Environment-Lock des Abgabelaufs vorliegt.
+Die lokale Umgebung verwendet **Python 3.12.10**. Mit installiertem uv richten diese Befehle die Umgebung samt JupyterLab ein und öffnen die Notebook-Übersicht:
 
 ```bash
-python -m venv .venv
-python -m pip install -r requirements.txt
-jupyter lab notebooks/traveltide_customer_segmentation.ipynb
+uv sync --locked
+uv run --locked python -m ipykernel install --user --name ds_mastery_projekt --display-name "TravelTide (Python 3.12.10)"
+uv run --locked jupyter lab
 ```
 
-Unter Windows wird die Umgebung mit `.venv\Scripts\Activate.ps1`, unter Linux und macOS mit `source .venv/bin/activate` aktiviert.
+Für die Ausführung einer Arbeitskopie in JupyterLab den Kernel **TravelTide (Python 3.12.10)** wählen. Die Projektpakete sind in [pyproject.toml](pyproject.toml) deklariert, die vollständige Auflösung steht in [uv.lock](uv.lock).
+
+| Einordnung | Versionen | Grundlage |
+| --- | --- | --- |
+| Belegt | Python 3.12 | Interpreterpfad und Wheel-Kennung in der gespeicherten Installationsausgabe |
+| Belegt | Cartopy 0.25.0, GeoPandas 1.1.1, Matplotlib 3.10.0, NumPy 2.0.2, pandas 2.2.2, Shapely 2.1.2 | Installationsausgabe im finalen Notebook |
+| Belegt | certifi 2025.11.12, contourpy 1.3.3, cycler 0.12.1, fonttools 4.60.1, kiwisolver 1.4.9, packaging 25.0, Pillow 11.3.0, pyogrio 0.11.1, pyparsing 3.2.5, pyproj 3.7.2, pyshp 3.0.2.post1, python-dateutil 2.9.0.post0, pytz 2025.2, six 1.17.0, tzdata 2025.2 | Indirekte Abhängigkeiten aus derselben Ausgabe |
+| Näherung | Python 3.12.10 | Verfügbare Patchversion der belegten Python-Reihe |
+| Näherung | branca 0.8.2, folium 0.20.0, python-dotenv 1.2.1, scikit-learn 1.6.1, seaborn 0.13.2, SQLAlchemy 2.0.44 | [Öffentliche Colab-Paketliste vom November 2025](https://github.com/googlecolab/backend-info/blob/13d109b4d620064091ad13c8257aafcf681f5bef/pip-freeze.txt) |
+| Näherung | psycopg2-binary 2.9.11 | Zeitgenössische Version der im Notebook ungepinnt installierten 2.9-Reihe |
+| Näherung | JupyterLab 4.3.4, ipykernel 6.29.5, nbclient 0.10.2 | Lokal verfügbare Werkzeugversionen für die Arbeit mit Notebook-Kopien |
 
 Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindungszelle folgende Umgebungsvariablen:
 
@@ -127,7 +139,7 @@ Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und 
 Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:
 
 ```bash
-python -m unittest discover -s tests -v
+uv run --locked python -B -m unittest discover -s tests -v
 ```
 
 ## Grenzen und nächste Schritte

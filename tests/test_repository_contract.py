@@ -69,6 +69,17 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def public_tree_files():
+    for parent, directories, filenames in REPOSITORY_ROOT.walk():
+        if parent == REPOSITORY_ROOT:
+            directories[:] = [
+                name for name in directories
+                if name not in {".git", ".venv"} and not name.startswith(".venv.")
+            ]
+        for name in filenames:
+            yield parent / name
+
+
 class PortfolioRepositoryContractTests(unittest.TestCase):
     def load_notebook(self):
         return json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
@@ -84,7 +95,9 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             ".gitattributes",
             ".gitignore",
             "README.md",
-            "requirements.txt",
+            ".python-version",
+            "pyproject.toml",
+            "uv.lock",
             "data/README.md",
             "docs/Projektzusammenfassung_TravelTide.pdf",
             "docs/README_TravelTide_Bonusprogramm.pdf",
@@ -102,8 +115,8 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
         }
         existing = {
             path.relative_to(REPOSITORY_ROOT).as_posix()
-            for path in REPOSITORY_ROOT.rglob("*")
-            if path.is_file() and ".git" not in path.parts and not path.name.startswith(".tmp")
+            for path in public_tree_files()
+            if not path.name.startswith(".tmp")
         }
         self.assertTrue(required.issubset(existing), required - existing)
 
@@ -198,7 +211,9 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             REPOSITORY_ROOT / ".gitattributes",
             REPOSITORY_ROOT / ".gitignore",
             REPOSITORY_ROOT / "README.md",
-            REPOSITORY_ROOT / "requirements.txt",
+            REPOSITORY_ROOT / ".python-version",
+            REPOSITORY_ROOT / "pyproject.toml",
+            REPOSITORY_ROOT / "uv.lock",
             REPOSITORY_ROOT / "data" / "README.md",
             NOTEBOOK_PATH,
             *sorted((REPOSITORY_ROOT / "results").glob("*.json")),
@@ -433,10 +448,7 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             "user_segments.csv",
             "user_segments_Phase_7.csv",
         }
-        files = [
-            path for path in REPOSITORY_ROOT.rglob("*")
-            if path.is_file() and ".git" not in path.parts
-        ]
+        files = list(public_tree_files())
         published_names = {path.name for path in files}
 
         self.assertTrue(forbidden_names.isdisjoint(published_names))
