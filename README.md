@@ -79,7 +79,6 @@ Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenwe
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── LICENSE
 ├── README.md
 ├── .python-version
 ├── pyproject.toml
