@@ -39,7 +39,7 @@ Die statistische Modellselektion spricht für drei Cluster. Im Projekt wurde den
 
 ## Bonusprogramm
 
-Die passenden Phase‑7‑Exporte bestätigen für alle 5.998 Kund:innen dieselben Clusterzuordnungen wie der gespeicherte finale Notebook-Lauf. Auch die Perk-Zuordnung ist zeilenweise konsistent:
+Jedem Cluster ist ein Vorteil zugeordnet:
 
 | Cluster | Vorgesehener Vorteil |
 | ---: | --- |
@@ -49,7 +49,7 @@ Die passenden Phase‑7‑Exporte bestätigen für alle 5.998 Kund:innen dieselb
 | 3 | Keine Stornierungsgebühren |
 | 4 | Kostenlose Hotelmahlzeit |
 
-Die vollständigen Nutzer- und Perk-Exporte werden nicht veröffentlicht, weil für den Kursdatensatz keine Weitergabeerlaubnis besteht. Der [Konsistenzbericht](results/consistency_report.json) hält Quell-Hashes, Zeilenzahlen, Clustergrößen und alle ausgeführten Zuordnungsprüfungen maschinenlesbar fest.
+Die vollständigen Nutzer- und Perk-Exporte werden nicht veröffentlicht, weil für den Kursdatensatz keine Weitergabeerlaubnis besteht.
 
 ## Methodik
 
@@ -70,7 +70,7 @@ Die Modellparameter stehen in [results/model_parameters.json](results/model_para
 
 TravelTide ist eine fiktive Lernfallstudie aus einem Masterschool-Mastery-Projekt. Die [öffentliche Programmbeschreibung](https://fs.masterschool.com/hubfs/Data%20SYLLABUS%20Feb2023.pdf) beschreibt Mastery-Projekte als praktische Portfolioarbeiten, stellt für diesen konkreten Datensatz jedoch keine öffentliche Downloadquelle oder Weitergabelizenz bereit.
 
-Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenweisen Nutzer-, Cluster- und Perk-Dateien. Das benötigte Schema, die geprüften Quellartefakte, ihre Hashes und Hinweise zur autorisierten Ausführung sind in [data/README.md](data/README.md) dokumentiert.
+Dieses Repository enthält daher keine Rohdaten, Datenbankzugänge oder zeilenweisen Nutzer-, Cluster- und Perk-Dateien. Das benötigte Schema, die geprüften Quellartefakte, ihre Hashes und Hinweise zur Ausführung sind in [data/README.md](data/README.md) dokumentiert.
 
 ## Projektstruktur
 
@@ -116,17 +116,7 @@ uv run --locked jupyter lab
 
 Für die Ausführung einer Arbeitskopie in JupyterLab den Kernel **TravelTide (Python 3.12.10)** wählen. Die Projektpakete sind in [pyproject.toml](pyproject.toml) deklariert, die vollständige Auflösung steht in [uv.lock](uv.lock).
 
-| Einordnung | Versionen | Grundlage |
-| --- | --- | --- |
-| Belegt | Python 3.12 | Interpreterpfad und Wheel-Kennung in der gespeicherten Installationsausgabe |
-| Belegt | Cartopy 0.25.0, GeoPandas 1.1.1, Matplotlib 3.10.0, NumPy 2.0.2, pandas 2.2.2, Shapely 2.1.2 | Installationsausgabe im finalen Notebook |
-| Belegt | certifi 2025.11.12, contourpy 1.3.3, cycler 0.12.1, fonttools 4.60.1, kiwisolver 1.4.9, packaging 25.0, Pillow 11.3.0, pyogrio 0.11.1, pyparsing 3.2.5, pyproj 3.7.2, pyshp 3.0.2.post1, python-dateutil 2.9.0.post0, pytz 2025.2, six 1.17.0, tzdata 2025.2 | Indirekte Abhängigkeiten aus derselben Ausgabe |
-| Näherung | Python 3.12.10 | Verfügbare Patchversion der belegten Python-Reihe |
-| Näherung | branca 0.8.2, folium 0.20.0, python-dotenv 1.2.1, scikit-learn 1.6.1, seaborn 0.13.2, SQLAlchemy 2.0.44 | [Öffentliche Colab-Paketliste vom November 2025](https://github.com/googlecolab/backend-info/blob/13d109b4d620064091ad13c8257aafcf681f5bef/pip-freeze.txt) |
-| Näherung | psycopg2-binary 2.9.11 | Zeitgenössische Version der im Notebook ungepinnt installierten 2.9-Reihe |
-| Näherung | JupyterLab 4.3.4, ipykernel 6.29.5, nbclient 0.10.2 | Lokal verfügbare Werkzeugversionen für die Arbeit mit Notebook-Kopien |
-
-Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindungszelle folgende Umgebungsvariablen:
+Für den Datenbankzugriff erwartet das Notebook folgende Umgebungsvariablen:
 
 - `TT_DB_USER`
 - `TT_DB_HOST`
@@ -134,9 +124,7 @@ Für einen autorisierten Datenbankzugriff erwartet die veröffentlichte Verbindu
 - `TT_DB_PASSWORD`
 - optional `TT_DB_SSLMODE` mit dem Standard `require`
 
-Das Notebook enthält die ursprünglichen Colab-spezifischen Installations- und Downloadzellen. Eine erneute Ausführung sollte deshalb nur nach Prüfung dieser Zellen, mit berechtigtem Datenzugriff und in einer bewusst festgeschriebenen Umgebung erfolgen.
-
-Der öffentliche Repository-Vertrag benötigt nur die Python-Standardbibliothek:
+Die Tests benötigen nur die Python-Standardbibliothek:
 
 ```bash
 uv run --locked python -B -m unittest discover -s tests -v
